@@ -1,0 +1,1500 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RIMAL | Maison de Haute Création Marocaine</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --text:#111;
+      --accent:#c5a059;
+
+      --panel:rgba(255,255,255,.62);
+      --panel2:rgba(255,255,255,.52);
+
+      --stroke:rgba(0,0,0,.12);
+      --shadow:0 18px 70px rgba(0,0,0,.14);
+      --shadow2:0 26px 96px rgba(0,0,0,.18);
+
+      --transition:700ms cubic-bezier(.19,1,.22,1);
+      --max:1120px;
+
+      --zellige:url("https://zellige.info/zellige/ptt/zillij_Fez_Bou_Inania.jpg");
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      overflow-x:hidden;
+      background:#efe7d8;
+    }
+    body.modal-open{ overflow:hidden; touch-action:none; }
+
+    /* Zellige */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      z-index:-2; pointer-events:none;
+      background-image:var(--zellige);
+      background-repeat:repeat;
+      background-size:520px auto;
+      opacity:.38;
+      filter:saturate(1.95) contrast(1.32) brightness(1.05);
+      animation:zelligeMove 18s linear infinite;
+      transform: translate3d(0,0,0);
+    }
+    @keyframes zelligeMove{
+      from{background-position:0 0}
+      to{background-position:520px 260px}
+    }
+
+    /* Soft veil */
+    body::after{
+      content:"";
+      position:fixed; inset:0;
+      z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(900px 450px at 50% 18%,
+          rgba(255,255,255,.26) 0%,
+          rgba(255,255,255,.08) 55%,
+          rgba(255,255,255,.16) 100%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.02));
+    }
+
+    h1,h2,h3,.brand,.shiny{font-family:"Playfair Display",serif}
+    .wrap{width:min(var(--max),100%);margin:0 auto;padding:0 18px}
+
+    /* HEADER */
+    header{
+      position:fixed; top:0;left:0;right:0;
+      z-index:50;
+      padding:18px 6%;
+      display:flex;align-items:center;justify-content:space-between;
+      background:rgba(255,255,255,.36);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(197,160,89,.30);
+    }
+    header::after{
+      content:"";
+      position:absolute;left:0;right:0;bottom:-1px;height:1px;
+      background:linear-gradient(90deg, transparent, rgba(197,160,89,.75), transparent);
+      opacity:.55;
+      pointer-events:none;
+    }
+
+    /* Logo small LEFT of RIMAL */
+    .brand-row{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      color:var(--text);
+    }
+    .brand-logo-top{
+      width:28px;height:28px;
+      border-radius:999px;
+      object-fit:cover;
+      border:1px solid rgba(197,160,89,.55);
+      box-shadow:0 10px 22px rgba(0,0,0,.12);
+      background:rgba(255,255,255,.16);
+      flex:0 0 auto;
+    }
+    .brand{
+      text-transform:uppercase;letter-spacing:6px;
+      font-weight:700;font-size:1.05rem;
+      text-decoration:none;color:var(--text);
+    }
+
+    .nav{
+      display:flex;gap:14px;align-items:center;
+      font-size:.7rem;letter-spacing:2px;text-transform:uppercase;
+      color:rgba(17,17,17,.82);
+    }
+    .nav button{
+      border:0;background:transparent;cursor:pointer;
+      padding:10px 10px;
+      letter-spacing:2px;text-transform:uppercase;
+      color:rgba(17,17,17,.82);
+      transition:var(--transition);
+      position:relative;
+    }
+    .nav button::after{
+      content:"";
+      position:absolute;left:10px;right:10px;bottom:6px;height:1px;
+      background:linear-gradient(90deg, transparent, rgba(197,160,89,.9), transparent);
+      transform:scaleX(0);
+      transform-origin:center;
+      transition:450ms ease;
+      opacity:.75;
+    }
+    .nav button:hover{color:var(--accent)}
+    .nav button:hover::after{transform:scaleX(1)}
+    .nav button.active{color:var(--accent)}
+    .nav button.active::after{transform:scaleX(1)}
+
+    /* HERO */
+    .hero{
+      min-height:100svh;
+      padding:120px 0 70px;
+      display:grid;place-items:center;text-align:center;
+    }
+    .hero-inner{width:min(980px,100%); position:relative}
+    .hero-inner::before{
+      content:"";
+      position:absolute; inset:-20px -14px;
+      background:radial-gradient(circle at 50% 40%, rgba(197,160,89,.14), transparent 55%);
+      filter: blur(2px);
+      opacity:.8;
+      z-index:-1;
+    }
+
+    .shiny{
+      font-size:clamp(4.6rem,18vw,11rem);
+      font-weight:700;margin-bottom:10px;
+      background:linear-gradient(to right,#96702d 10%,#fff6bf 32%,#d4af37 52%,#fff6bf 70%,#96702d 92%);
+      background-size:220% auto;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:shine 8s linear infinite;
+      filter:drop-shadow(0 16px 30px rgba(197,160,89,.22));
+    }
+    @keyframes shine{to{background-position:220% center}}
+
+    .subtitle{
+      margin:0 auto 26px;max-width:780px;
+      font-size:.78rem;text-transform:uppercase;
+      letter-spacing:.72em;color:var(--accent);
+      font-weight:600;
+    }
+
+    .cta{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:16px 42px;
+      border:1px solid rgba(17,17,17,.78);
+      background:rgba(17,17,17,.92);
+      color:#fff;cursor:pointer;
+      text-transform:uppercase;letter-spacing:4px;
+      font-size:.72rem;font-weight:600;
+      transition:var(--transition);
+      position:relative;
+      overflow:hidden;
+    }
+    .cta::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+      transform:translateX(-120%);
+      transition:800ms ease;
+      opacity:.65;
+    }
+    .cta:hover::before{transform:translateX(120%)}
+    .cta:hover{
+      background:var(--accent);
+      border-color:var(--accent);
+      transform:translateY(-4px);
+      box-shadow:0 22px 44px rgba(197,160,89,.26);
+    }
+
+    section{padding:92px 0}
+    .section-title{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+      margin-bottom:36px;padding-left:16px;
+      border-left:4px solid var(--accent);
+    }
+    .section-title h2{
+      font-size:clamp(2rem,4vw,3rem);
+      text-transform:uppercase;letter-spacing:-1px;
+    }
+    .tag{
+      display:block;font-size:.72rem;text-transform:uppercase;
+      letter-spacing:.4em;color:rgba(17,17,17,.86);
+      margin-bottom:10px;
+    }
+
+    /* PAGES hidden until click */
+    #vision, #about, #boutique{ display:none; opacity:0; }
+    .page-active{ display:block !important; animation:reveal 900ms ease forwards; }
+    @keyframes reveal{ from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    /* VISION */
+    .vision{
+      background:var(--panel2);
+      border-top:1px solid rgba(0,0,0,.06);
+      border-bottom:1px solid rgba(0,0,0,.06);
+      backdrop-filter:blur(14px);
+    }
+    .vision-box{padding:46px 26px;text-align:center}
+    .vision-quote{
+      font-size:clamp(1.55rem,4.4vw,2.65rem);
+      line-height:1.25;font-weight:400;margin-bottom:18px;
+    }
+    .vision-text{
+      max-width:860px;margin:0 auto;
+      font-size:1.06rem;color:rgba(17,17,17,.88);
+      font-weight:300;
+      line-height:1.95;
+    }
+
+    /* BOUTIQUE */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:28px;
+    }
+    .card{
+      background:var(--panel);
+      border:1px solid var(--stroke);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      transition:var(--transition);
+      backdrop-filter:blur(14px);
+      position:relative;
+      transform: translate3d(0,0,0);
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:radial-gradient(600px 260px at 50% 10%, rgba(197,160,89,.22), transparent 55%);
+      opacity:.0;
+      transition:var(--transition);
+      pointer-events:none;
+    }
+    .card:hover::before{opacity:1}
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:var(--shadow2);
+      border-color:rgba(197,160,89,.38);
+    }
+
+    .thumb{
+      aspect-ratio:3/4;
+      position:relative;
+      overflow:hidden;
+      border-bottom:1px solid rgba(0,0,0,.10);
+      background:linear-gradient(135deg, rgba(197,160,89,.16), rgba(255,255,255,.10));
+    }
+    .thumb::after{
+      content:"";
+      position:absolute;inset:18px;
+      border:1px solid rgba(197,160,89,.30);
+      pointer-events:none;
+      z-index:2;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.02);
+      transition:var(--transition);
+      filter:contrast(1.06) saturate(1.08);
+      touch-action: pan-y;
+    }
+    .card:hover .thumb img{ transform:scale(1.07); }
+
+    .thumb .label{
+      position:absolute;
+      left:14px; right:14px; bottom:14px;
+      font-size:.72rem;
+      text-transform:uppercase;
+      letter-spacing:.42em;
+      color:rgba(17,17,17,.86);
+      padding:10px 12px;
+      background:rgba(255,255,255,.22);
+      border:1px solid rgba(197,160,89,.28);
+      backdrop-filter:blur(10px);
+      z-index:3;
+      text-align:center;
+    }
+
+    .badge{
+      position:absolute; top:14px; left:14px;
+      z-index:4;
+      font-size:.62rem;
+      letter-spacing:.24em;
+      text-transform:uppercase;
+      padding:10px 10px;
+      background:rgba(17,17,17,.72);
+      color:#fff;
+      border:1px solid rgba(197,160,89,.35);
+      backdrop-filter:blur(10px);
+    }
+
+    .info{padding:22px 20px 20px}
+    .name{font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+    .price{
+      font-family:"Playfair Display",serif;
+      font-style:italic;
+      color:var(--accent);
+      font-size:1.25rem;margin-bottom:14px;
+    }
+    .linebtn{
+      width:fit-content;border:0;background:transparent;
+      border-bottom:1px solid rgba(17,17,17,.88);
+      padding-bottom:6px;
+      font-size:.72rem;text-transform:uppercase;letter-spacing:.22em;
+      cursor:pointer;transition:250ms ease;color:rgba(17,17,17,.92);
+    }
+    .linebtn:hover{color:var(--accent);border-color:var(--accent)}
+
+    /* Dots (for cards carousel) */
+    .dots{
+      position:absolute;
+      right:14px;
+      bottom:58px;
+      display:flex;
+      gap:6px;
+      z-index:7;
+      padding:6px 8px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(197,160,89,.22);
+      backdrop-filter:blur(10px);
+    }
+    .dot{
+      width:7px;height:7px;border-radius:999px;
+      background:rgba(17,17,17,.25);
+      border:1px solid rgba(197,160,89,.18);
+      cursor:pointer;
+      transition:250ms ease;
+    }
+    .dot.active{
+      background:rgba(197,160,89,.95);
+      border-color:rgba(197,160,89,.65);
+      transform:scale(1.06);
+    }
+
+    /* Prev/Next buttons (cards carousel) */
+    .navimg{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:8;
+      width:42px;height:42px;
+      border-radius:999px;
+      border:1px solid rgba(197,160,89,.35);
+      background:rgba(0,0,0,.18);
+      color:#fff;
+      cursor:pointer;
+      backdrop-filter:blur(10px);
+      transition:250ms ease;
+      display:grid;place-items:center;
+      font-size:1.2rem;
+      user-select:none;
+    }
+    .navimg:hover{transform:translateY(-50%) scale(1.06);background:rgba(0,0,0,.28)}
+    .navimg.prev{left:12px}
+    .navimg.next{right:12px}
+
+    /* ABOUT */
+    .about{
+      background:var(--panel2);
+      border-top:1px solid rgba(0,0,0,.06);
+      backdrop-filter:blur(14px);
+    }
+    .about-layout{
+      display:grid;
+      grid-template-columns:1fr 1.1fr;
+      gap:40px;align-items:center;
+    }
+    .about-media{
+      min-height:520px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(0,0,0,.12);
+      box-shadow:var(--shadow);
+      position:relative;
+      display:grid;place-items:center;
+      overflow:hidden;
+      backdrop-filter:blur(14px);
+    }
+    .about-media::after{
+      content:"";
+      position:absolute;inset:18px;
+      border:1px solid rgba(197,160,89,.26);
+      pointer-events:none;
+    }
+    .about-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.05) contrast(1.03);
+    }
+    .about-text h2{font-size:clamp(2rem,4vw,3rem);line-height:1.08;margin-bottom:18px}
+    .about-text p{
+      color:rgba(17,17,17,.88);
+      font-weight:300;font-size:1.06rem;
+      margin-bottom:16px;
+      line-height:1.95;
+    }
+
+    /* FOOTER + CONTACT */
+    footer{
+      padding:72px 0;
+      background:rgba(17,17,17,.92);
+      color:rgba(255,255,255,.92);
+      margin-top:70px;
+      backdrop-filter:blur(10px);
+      border-top:1px solid rgba(197,160,89,.22);
+      position:relative;
+      overflow:visible;
+    }
+    .foot{ text-align:center; position:relative; }
+    .foot a{
+      color:var(--accent);
+      text-decoration:none;
+      letter-spacing:.55em;
+      font-weight:800;
+      text-transform:uppercase;
+      display:inline-block;
+      margin-bottom:14px;
+    }
+    .foot .links{
+      display:flex;justify-content:center;gap:22px;flex-wrap:wrap;
+      opacity:.75;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+      margin-bottom:18px;
+    }
+    .contact-grid{
+      width:min(980px,100%);
+      margin:18px auto 0;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      text-align:left;
+      position:relative;
+      z-index:2;
+    }
+    .contact-card{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(197,160,89,.18);
+      padding:16px;
+      backdrop-filter:blur(10px);
+      position:relative;
+      overflow:hidden;
+    }
+    .contact-card h4{
+      font-family:"Playfair Display",serif;
+      font-size:1.2rem;
+      margin-bottom:8px;
+      color:#fff;
+    }
+    .contact-card p{
+      margin:0;
+      opacity:.86;
+      font-weight:300;
+      line-height:1.8;
+      font-size:.96rem;
+    }
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:10px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(0,0,0,.20);
+      border-radius:999px;
+      font-size:.72rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      opacity:.95;
+      white-space:nowrap;
+    }
+    .pill svg{width:18px;height:18px;opacity:.92}
+    .trust{
+      margin-top:16px;
+      font-size:.72rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      opacity:.70;
+      line-height:1.7;
+    }
+    .foot small{
+      display:block;
+      margin-top:18px;
+      opacity:.55;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      font-size:.64rem;
+      text-align:center;
+      position:relative;
+      z-index:2;
+    }
+
+    /* Map + logo row (same card) */
+    .footer-bottom-row{
+      display:flex;
+      justify-content:flex-end;
+      align-items:center;
+      gap:12px;
+      margin-top:14px;
+    }
+    .footer-logo{
+      width:72px;height:72px;
+      border-radius:999px;
+      object-fit:cover;
+      border:1px solid rgba(197,160,89,.55);
+      box-shadow:0 18px 44px rgba(0,0,0,.24);
+      background:rgba(255,255,255,.06);
+      flex:0 0 auto;
+    }
+
+    /* ✅ Morocco badge now IMAGE */
+    .morocco-badge{
+      width:86px;
+      height:62px;
+      border-radius:16px;
+      border:1px solid rgba(197,160,89,.22);
+      overflow:hidden;
+      box-shadow:0 16px 34px rgba(0,0,0,.22);
+      background:rgba(255,255,255,.06);
+      flex:0 0 auto;
+      display:block;
+    }
+    .morocco-badge img{
+      width:100%;
+      height:100%;
+      object-fit:contain;   /* باش تبان كاملة */
+      display:block;
+      background:#ffffff;
+    }
+
+    /* ORDER OVERLAY */
+    .order-overlay{
+      position:fixed; inset:0;
+      z-index:9999;
+      display:none;
+      background:rgba(0,0,0,.20);
+      backdrop-filter:blur(12px);
+      animation:overlayIn 250ms ease;
+    }
+    @keyframes overlayIn{from{opacity:0}to{opacity:1}}
+    .order-overlay.active{display:block}
+
+    .order-sheet{
+      position:absolute; inset:0;
+      overflow:auto;
+      padding:110px 18px 40px;
+    }
+
+    .order-shell{
+      width:min(1100px,100%);
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:1.15fr 1fr;
+      gap:34px;
+    }
+
+    .back{
+      width:min(1100px,100%);
+      margin:0 auto 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      border:0;background:transparent;cursor:pointer;
+      padding:10px 6px;
+    }
+    .back-left{
+      display:inline-flex;align-items:center;gap:10px;
+      text-transform:uppercase;
+      letter-spacing:.28em;
+      font-size:.68rem;
+      color:rgba(255,255,255,.92);
+    }
+    .close-x{
+      width:42px;height:42px;
+      border:1px solid rgba(255,255,255,.22);
+      background:rgba(0,0,0,.18);
+      color:#fff;
+      border-radius:999px;
+      cursor:pointer;
+      font-size:1.1rem;
+      transition:250ms ease;
+      backdrop-filter:blur(10px);
+    }
+    .close-x:hover{transform:scale(1.05);background:rgba(0,0,0,.28)}
+
+    /* ORDER LEFT */
+    .order-left{
+      background:var(--panel);
+      border:1px solid var(--stroke);
+      box-shadow:var(--shadow2);
+      padding:16px;
+      min-height:520px;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter:blur(14px);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .order-left .media{
+      position:relative;
+      min-height:360px;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,.12);
+      background:linear-gradient(135deg, rgba(197,160,89,.18), rgba(255,255,255,.10));
+    }
+    .order-left .media::after{
+      content:"";
+      position:absolute; inset:16px;
+      border:1px solid rgba(197,160,89,.28);
+      pointer-events:none;
+      z-index:2;
+    }
+    .order-left img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.02);
+      filter:contrast(1.06) saturate(1.08);
+      touch-action: pan-y;
+    }
+
+    /* Order arrows */
+    .orderNav{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:9;
+      width:42px;height:42px;
+      border-radius:999px;
+      border:1px solid rgba(197,160,89,.35);
+      background:rgba(0,0,0,.18);
+      color:#fff;
+      cursor:pointer;
+      backdrop-filter:blur(10px);
+      transition:250ms ease;
+      display:none;
+      place-items:center;
+      font-size:1.2rem;
+      user-select:none;
+    }
+    .orderNav:hover{transform:translateY(-50%) scale(1.06);background:rgba(0,0,0,.28)}
+    .orderNav.prev{left:12px}
+    .orderNav.next{right:12px}
+
+    /* ✅ Thumbnails (scroll) in order page */
+    .order-thumbs{
+      display:none;
+      gap:10px;
+      overflow:auto;
+      padding:10px;
+      border:1px solid rgba(0,0,0,.10);
+      background:rgba(255,255,255,.18);
+      backdrop-filter:blur(10px);
+      -webkit-overflow-scrolling:touch;
+      scroll-snap-type:x mandatory;
+    }
+    .order-thumbs::-webkit-scrollbar{height:10px}
+    .order-thumbs::-webkit-scrollbar-thumb{
+      background:rgba(197,160,89,.45);
+      border-radius:999px;
+    }
+    .order-thumb{
+      flex:0 0 auto;
+      width:78px;
+      height:78px;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(197,160,89,.28);
+      background:rgba(255,255,255,.14);
+      cursor:pointer;
+      scroll-snap-align:start;
+      transition:250ms ease;
+      position:relative;
+    }
+    .order-thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.03);
+    }
+    .order-thumb.active{
+      border-color:rgba(197,160,89,.85);
+      box-shadow:0 16px 34px rgba(197,160,89,.18);
+      transform:translateY(-2px);
+    }
+    .order-thumb::after{
+      content:"";
+      position:absolute; inset:8px;
+      border:1px solid rgba(255,255,255,.22);
+      pointer-events:none;
+      opacity:.7;
+    }
+
+    .order-left .ph{
+      padding:12px 12px;
+      border:1px solid rgba(197,160,89,.28);
+      background:rgba(255,255,255,.22);
+      backdrop-filter:blur(10px);
+      text-align:center;
+    }
+    .order-left .ph div{
+      font-size:.72rem;text-transform:uppercase;letter-spacing:.45em;
+      color:rgba(17,17,17,.84);margin-bottom:8px;
+    }
+    .order-left .ph b{
+      font-family:"Playfair Display",serif;
+      font-size:1.35rem;font-weight:700;
+    }
+
+    /* FORM */
+    .form{
+      background:var(--panel);
+      border:1px solid var(--stroke);
+      box-shadow:var(--shadow2);
+      padding:22px;
+      backdrop-filter:blur(14px);
+    }
+    .form h2{font-size:2.2rem;margin-bottom:6px}
+    .form .p{
+      font-family:"Playfair Display",serif;
+      font-style:italic;color:var(--accent);
+      font-size:1.6rem;margin-bottom:18px;
+    }
+
+    label{
+      display:block;
+      font-size:.66rem;text-transform:uppercase;
+      letter-spacing:.22em;color:rgba(17,17,17,.86);
+      margin:16px 0 8px;
+    }
+    select,textarea{
+      width:100%;
+      padding:14px 12px;
+      border-radius:0;
+      border:1px solid rgba(0,0,0,.14);
+      background:rgba(255,255,255,.22);
+      font-family:inherit;
+      outline:none;
+      backdrop-filter:blur(10px);
+      color:#111;
+    }
+    textarea{resize:vertical;min-height:84px}
+
+    .qty{display:flex;align-items:center;gap:16px;margin-top:8px}
+    .qbtn{
+      width:46px;height:46px;
+      border:1px solid rgba(0,0,0,.18);
+      background:rgba(255,255,255,.22);
+      cursor:pointer;font-size:1.1rem;
+      transition:250ms ease;
+      backdrop-filter:blur(10px);
+    }
+    .qbtn:hover{background:rgba(17,17,17,.92);color:#fff}
+    .qval{font-weight:600;font-size:1.15rem;min-width:22px;text-align:center}
+
+    .paybox{
+      margin-top:16px;
+      padding:14px;
+      border:1px solid rgba(0,0,0,.12);
+      background:rgba(255,255,255,.20);
+      backdrop-filter:blur(10px);
+    }
+    .payrow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .payopt{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border:1px solid rgba(0,0,0,.12);
+      background:rgba(255,255,255,.20);
+      cursor:pointer;
+      user-select:none;
+    }
+    .payopt input{ accent-color: var(--accent); }
+    .payhint{
+      margin-top:10px;
+      font-size:.92rem;
+      color:rgba(17,17,17,.82);
+      line-height:1.7;
+    }
+    .payhint small{
+      display:block;
+      opacity:.75;
+      margin-top:6px;
+    }
+
+    .total{
+      margin-top:18px;padding-top:14px;
+      border-top:1px solid rgba(0,0,0,.12);
+      display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+    }
+    .total span{
+      font-size:.66rem;text-transform:uppercase;
+      letter-spacing:.22em;color:rgba(17,17,17,.86);
+    }
+    .total b{font-family:"Playfair Display",serif;font-size:2rem}
+
+    .wa{
+      width:100%;
+      margin-top:18px;
+      padding:16px 14px;
+      border:0;cursor:pointer;
+      background:#075e54;color:#fff;
+      text-transform:uppercase;letter-spacing:.26em;
+      font-weight:700;font-size:.74rem;
+      transition:var(--transition);
+    }
+    .wa:hover{
+      background:#128c7e;
+      transform:translateY(-3px);
+      box-shadow:0 22px 44px rgba(18,140,126,.22);
+    }
+
+    @media (max-width:980px){
+      header{padding:16px 5%}
+      .grid{grid-template-columns:1fr}
+      .about-layout{grid-template-columns:1fr}
+      .about-media{min-height:380px}
+      .order-shell{grid-template-columns:1fr}
+      .subtitle{letter-spacing:.48em}
+      .order-left{min-height:auto}
+      .order-left .media{min-height:340px}
+      .contact-grid{grid-template-columns:1fr}
+      .footer-bottom-row{justify-content:flex-start}
+      .morocco-badge{width:80px;height:58px}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand-row" href="#" id="homeBtn">
+      <img class="brand-logo-top"
+        src="https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/ItWSQolBUSPRWQJnoxe0HhWs89YMBIPTTTt42uCU_lg.jpg"
+        alt="RIMAL Logo" loading="lazy" />
+      <span class="brand">RIMAL</span>
+    </a>
+
+    <div class="nav">
+      <button type="button" id="btnBoutique">Collection</button>
+      <button type="button" id="btnVision">Vision</button>
+      <button type="button" id="btnAbout">À propos</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="shiny">RIMAL</div>
+        <div class="subtitle">Maison de Haute Création</div>
+        <button class="cta" id="openBoutiqueBtn">Explorer la collection</button>
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="vision" id="vision">
+      <div class="vision-box">
+        <span class="tag">Manifeste</span>
+        <div class="vision-quote">« Sublimer l'héritage marocain en une expression contemporaine de luxe intemporel. »</div>
+        <p class="vision-text">
+          Ce projet constitue une première étape vers la création d’une marque qui valorise le patrimoine marocain.
+          Mon ambition est de développer cette collection et de la présenter à un public plus large à l’avenir.
+          <br><br>
+          La mode peut être un puissant moyen de promouvoir notre culture au niveau national et international.
+          RIMAL s’inscrit dans cette vision : une maison sobre, élégante et exigeante, où chaque pièce raconte
+          une histoire — à travers la matière, la coupe et l’âme artisanale.
+        </p>
+      </div>
+    </section>
+
+    <!-- BOUTIQUE -->
+    <section id="boutique">
+      <div class="section-title">
+        <div>
+          <span class="tag">Boutique en ligne</span>
+          <h2>Pièces Signées</h2>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- 1) JELLABA 1 (carousel with your images) -->
+        <article class="card" id="jellaba1Card">
+          <div class="thumb">
+            <span class="badge">Édition 2026</span>
+
+            <img id="jellaba1ThumbImg"
+                 src="https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/Kj30wEAr7iBgb9x1QJX4YcJskDFBbBW2k9i9K8wf_lg.jpg"
+                 alt="Jellaba Nacre de Fès" loading="lazy" />
+
+            <button class="navimg prev" type="button" aria-label="Image précédente">‹</button>
+            <button class="navimg next" type="button" aria-label="Image suivante">›</button>
+
+            <div class="dots" aria-label="Variantes Jellaba">
+              <button class="dot active" type="button" data-i="0" aria-label="Image 1"></button>
+              <button class="dot" type="button" data-i="1" aria-label="Image 2"></button>
+              <button class="dot" type="button" data-i="2" aria-label="Image 3"></button>
+              <button class="dot" type="button" data-i="3" aria-label="Image 4"></button>
+              <button class="dot" type="button" data-i="4" aria-label="Image 5"></button>
+            </div>
+
+            <div class="label">Jellaba Femme</div>
+          </div>
+
+          <div class="info">
+            <div class="name">Jellaba Nacre de Fès</div>
+            <div class="price">690 MAD</div>
+            <button class="linebtn" type="button" onclick="openOrder('Jellaba Nacre de Fès', 690)">Détails & Commander</button>
+          </div>
+        </article>
+
+        <!-- 2) JELLABA 2 -->
+        <article class="card">
+          <div class="thumb">
+            <span class="badge">Sélection</span>
+            <img
+              src="https://www.kounouz.ma/1703-large_default/djellaba-marocaine-ouverte-en-deux-pieces-pour-femme.jpg"
+              alt="Jellaba d’Atlas"
+              loading="lazy"
+            />
+            <div class="label">Jellaba Femme</div>
+          </div>
+          <div class="info">
+            <div class="name">Jellaba d’Atlas</div>
+            <div class="price">480MAD</div>
+            <button class="linebtn" type="button" onclick="openOrder('Jellaba d’Atlas', 70)">Détails & Commander</button>
+          </div>
+        </article>
+
+        <!-- 3) JABADOR MAROCAINE (carousel) -->
+        <article class="card" id="takchitaCard">
+          <div class="thumb">
+            <span class="badge">Pièce Signature</span>
+
+            <img id="takchitaThumbImg"
+                 src="https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/hki5tPGIpbGuxQP646lBy16stOhkIxKqluwBBJUJ_lg.jpg"
+                 alt="JABADOR MAROCAINE" loading="lazy" />
+
+            <button class="navimg prev" type="button" aria-label="Image précédente">‹</button>
+            <button class="navimg next" type="button" aria-label="Image suivante">›</button>
+
+            <div class="dots" aria-label="Variantes Jabador">
+              <button class="dot active" type="button" data-i="0" aria-label="Image 1"></button>
+              <button class="dot" type="button" data-i="1" aria-label="Image 2"></button>
+              <button class="dot" type="button" data-i="2" aria-label="Image 3"></button>
+              <button class="dot" type="button" data-i="3" aria-label="Image 4"></button>
+              <button class="dot" type="button" data-i="4" aria-label="Image 5"></button>
+            </div>
+
+            <div class="label">Tenue Traditionnelle</div>
+          </div>
+
+          <div class="info">
+            <div class="name">JABADOR MAROCAINE</div>
+            <div class="price">450 MAD</div>
+            <button class="linebtn" type="button" onclick="openOrder('JABADOR MAROCAINE', 450)">Détails & Commander</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about-layout">
+        <div class="about-media">
+          <img
+            src="https://femmesdumaroc.com/wp-content/uploads/2021/02/Idyr-Design-Handbags-artisan-at-work-Photo-by-Youssef-Aboudrar.gif"
+            alt="Artisan marocain au travail"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="about-text">
+          <span class="tag">À propos</span>
+          <h2>Une élégance puisée dans le sable de l’histoire.</h2>
+          <p>RIMAL modernise le patrimoine marocain sans le dénaturer : coupe, matière, sobriété — pour laisser la culture parler.</p>
+          <p>Chaque pièce est pensée comme une signature destinée à un public qui cherche l’authenticité et l’excellence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT + TRUST -->
+    <footer id="contact">
+      <div class="wrap foot">
+        <a href="#" id="footHome">RIMAL</a>
+
+        <div class="links">
+          <span>Héritage</span>
+          <span>Collection</span>
+          <span>Contact</span>
+          <span>Confidentialité</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h4>Contact</h4>
+            <p>
+              Téléphone : <b>+212 630136426</b><br>
+              Email : <b>contact@rimal.ma</b><br>
+              Horaires : <b>10:00 – 19:00</b>
+            </p>
+            <div class="trust">
+              Service client réactif • Informations claires • Confirmation rapide
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h4>Livraison & Paiement</h4>
+            <p>Deux options de paiement, selon votre préférence.</p>
+
+            <div class="pill-row">
+              <span class="pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 7h11v9H3z"></path>
+                  <path d="M14 10h4l3 3v3h-7z"></path>
+                  <circle cx="7" cy="18" r="1.7"></circle>
+                  <circle cx="18" cy="18" r="1.7"></circle>
+                </svg>
+                Paiement à la livraison
+              </span>
+
+              <span class="pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+                  <path d="M3 10h18"></path>
+                </svg>
+                Paiement par carte
+              </span>
+            </div>
+
+            <div class="trust">
+              Paiement à la livraison (COD) • Paiement carte (interface prête, passerelle à activer)
+            </div>
+
+            <!-- ✅ Map image + logo -->
+            <div class="footer-bottom-row">
+              <div class="morocco-badge" aria-label="Carte du Maroc">
+                <img
+                  src="https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/LAl679YeQMo9HO3zqDVg2j5Xf0KYEQlVWzYtKZsm_lg.jpg"
+                  alt="Carte du Maroc"
+                  loading="lazy"
+                />
+              </div>
+
+              <img class="footer-logo"
+                   src="https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/ItWSQolBUSPRWQJnoxe0HhWs89YMBIPTTTt42uCU_lg.jpg"
+                   alt="RIMAL Logo" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <small>© 2026 Maison Rimal — Excellence du Patrimoine Marocain</small>
+      </div>
+    </footer>
+
+    <!-- ORDER OVERLAY -->
+    <div class="order-overlay" id="orderOverlay" aria-hidden="true">
+      <div class="order-sheet" id="orderSheet">
+        <div class="back">
+          <div class="back-left" id="closeOrderBtn">← Retour</div>
+          <button class="close-x" type="button" aria-label="Fermer" id="closeX">✕</button>
+        </div>
+
+        <div class="order-shell">
+          <div class="order-left">
+            <div class="media" id="orderMedia">
+              <img id="orderImg" src="" alt="Produit sélectionné" />
+              <button class="orderNav prev" type="button" id="orderPrev" aria-label="Image précédente">‹</button>
+              <button class="orderNav next" type="button" id="orderNext" aria-label="Image suivante">›</button>
+            </div>
+
+            <div class="order-thumbs" id="orderThumbs" aria-label="Miniatures produit"></div>
+
+            <div class="ph">
+              <div>Pièce sélectionnée</div>
+              <b id="orderName">Produit</b>
+            </div>
+          </div>
+
+          <div class="form">
+            <span class="tag">Finaliser la commande</span>
+            <h2 id="orderName2">Produit</h2>
+            <div class="p" id="orderPrice">0 MAD</div>
+
+            <label>Quantité</label>
+            <div class="qty">
+              <button class="qbtn" type="button" onclick="qty(-1)">—</button>
+              <div class="qval" id="qtyVal">1</div>
+              <button class="qbtn" type="button" onclick="qty(1)">+</button>
+            </div>
+
+            <label>Taille</label>
+            <select id="sizeSel">
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+
+            <label>Note (optionnel)</label>
+            <textarea id="note" placeholder="Ex : retouches, broderie, emballage cadeau..."></textarea>
+
+            <div class="paybox">
+              <label style="margin:0 0 8px;">Mode de paiement</label>
+              <div class="payrow">
+                <label class="payopt">
+                  <input type="radio" name="pay" value="Paiement à la livraison (à la réception)" checked>
+                  Paiement à la livraison (COD)
+                </label>
+                <label class="payopt">
+                  <input type="radio" name="pay" value="Paiement par carte bancaire (en ligne)">
+                  Paiement par carte bancaire
+                </label>
+              </div>
+
+              <div class="payhint" id="payHint">
+                ✔ Vous payez au moment de la réception.
+                <small>Le transporteur confirme la livraison avant l’encaissement.</small>
+              </div>
+            </div>
+
+            <div class="total">
+              <span>Total estimé</span>
+              <b id="total">0 MAD</b>
+            </div>
+
+            <button class="wa" type="button" onclick="sendWA()">Valider & Envoyer sur WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "212621198621";
+
+    /* ===== Variants ===== */
+    const JELLABA1_VARIANTS = [
+      { url: "https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/Kj30wEAr7iBgb9x1QJX4YcJskDFBbBW2k9i9K8wf_lg.jpg" },
+      { url: "https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/f2c8MWSFrfvIWM5AGCH66aDtAjqNrmLuLrR57zh0_lg.jpg" },
+      { url: "https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/rUlsbnwhXRZ7oqB4R5zfR0VamG4rfHZR9vlVv27j_lg.jpg" },
+      { url: "https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/ubqpKzz4LyuvH5e2v6TZ6xE2SgRLuVTAhVkbwgCM_lg.jpg" },
+      { url: "https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/8XyLj2B7l1sPde3yrfXckPBX1NTPnB61NmLAzYwg_lg.jpg" }
+    ];
+
+    const TAKCHITA_VARIANTS = [
+      { url: "https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/hki5tPGIpbGuxQP646lBy16stOhkIxKqluwBBJUJ_lg.jpg" },
+      { url: "https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/pusu7I6QxMGBHSh5qmF65AlqeeFWQfKUo9N2fBdm_lg.jpg" },
+      { url: "https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/Wq1qXbO2MVexIEBqlJd6oVTFJphZZqwnbtikYdBs_lg.jpg" },
+      { url: "https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/jjufj4vBnwoXIpXssvkWpUiRgwMTYmqRVatoDR3b_lg.jpg" },
+      { url: "https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/cuIIIqHHfD3w8J15zuHXtbmASAAa9vO0kFFXkPXt_lg.jpg" }
+    ];
+
+    /* ✅ تصحيح أسماء المنتجات باش الصور يخدمو فالكموند */
+    const PRODUCT_IMAGES = {
+      "Jellaba Nacre de Fès": JELLABA1_VARIANTS[0].url,
+      "Jellaba d’Atlas": "https://www.kounouz.ma/1703-large_default/djellaba-marocaine-ouverte-en-deux-pieces-pour-femme.jpg",
+      "JABADOR MAROCAINE": TAKCHITA_VARIANTS[0].url
+    };
+
+    /* ===== NAV ===== */
+    const vision = document.getElementById('vision');
+    const about  = document.getElementById('about');
+    const boutique = document.getElementById('boutique');
+
+    const btnBoutique = document.getElementById('btnBoutique');
+    const btnVision   = document.getElementById('btnVision');
+    const btnAbout    = document.getElementById('btnAbout');
+
+    document.getElementById('openBoutiqueBtn').addEventListener('click', () => openPage('boutique'));
+    btnBoutique.addEventListener('click', () => openPage('boutique'));
+    btnVision.addEventListener('click', () => openPage('vision'));
+    btnAbout.addEventListener('click', () => openPage('about'));
+
+    document.getElementById('homeBtn').addEventListener('click', (e)=>{e.preventDefault(); goHome();});
+    document.getElementById('footHome').addEventListener('click', (e)=>{e.preventDefault(); goHome();});
+
+    function setActiveNav(which){
+      [btnBoutique, btnVision, btnAbout].forEach(b=>b.classList.remove('active'));
+      if(which==="boutique") btnBoutique.classList.add('active');
+      if(which==="vision") btnVision.classList.add('active');
+      if(which==="about") btnAbout.classList.add('active');
+    }
+
+    function hideAllPages(){
+      [vision, about, boutique].forEach(el=>{
+        el.classList.remove('page-active');
+        el.style.display = "none";
+      });
+    }
+
+    function openPage(which){
+      if(orderOverlay.classList.contains('active')) closeOrder();
+      hideAllPages();
+      setActiveNav(which);
+
+      const el = (which==="vision") ? vision : (which==="about") ? about : boutique;
+      el.style.display = "block";
+      el.classList.add('page-active');
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    function goHome(){
+      if(orderOverlay.classList.contains('active')) closeOrder();
+      hideAllPages();
+      [btnBoutique, btnVision, btnAbout].forEach(b=>b.classList.remove('active'));
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    /* =========================
+       CAROUSEL (cards)
+    ========================= */
+    function setupThumbCarousel(cardId, imgId, variants){
+      const card = document.getElementById(cardId);
+      const img  = document.getElementById(imgId);
+      const dots = Array.from(card.querySelectorAll(".dot"));
+      const prev = card.querySelector(".navimg.prev");
+      const next = card.querySelector(".navimg.next");
+
+      let idx = 0;
+
+      function setIndex(i){
+        idx = (i + variants.length) % variants.length;
+        img.src = variants[idx].url;
+        dots.forEach(d => d.classList.toggle("active", Number(d.dataset.i) === idx));
+      }
+
+      dots.forEach(d => d.addEventListener("click", ()=> setIndex(Number(d.dataset.i))));
+      prev.addEventListener("click", ()=> setIndex(idx - 1));
+      next.addEventListener("click", ()=> setIndex(idx + 1));
+
+      let startX = null;
+      img.addEventListener("pointerdown", (e)=>{ startX = e.clientX; });
+      img.addEventListener("pointerup", (e)=>{
+        if(startX === null) return;
+        const dx = e.clientX - startX;
+        startX = null;
+        if(Math.abs(dx) < 35) return;
+        if(dx < 0) setIndex(idx + 1);
+        else setIndex(idx - 1);
+      });
+      img.addEventListener("pointercancel", ()=>{ startX = null; });
+
+      return { getIndex: ()=>idx, setIndex };
+    }
+
+    const j1 = setupThumbCarousel("jellaba1Card", "jellaba1ThumbImg", JELLABA1_VARIANTS);
+    const tk = setupThumbCarousel("takchitaCard", "takchitaThumbImg", TAKCHITA_VARIANTS);
+
+    /* =========================
+       ORDER + THUMBS SCROLL
+    ========================= */
+    const orderOverlay  = document.getElementById('orderOverlay');
+    const orderSheet    = document.getElementById('orderSheet');
+    const closeOrderBtn = document.getElementById('closeOrderBtn');
+    const closeX        = document.getElementById('closeX');
+
+    const orderImg    = document.getElementById("orderImg");
+    const orderPrev   = document.getElementById("orderPrev");
+    const orderNext   = document.getElementById("orderNext");
+    const orderMedia  = document.getElementById("orderMedia");
+    const orderThumbs = document.getElementById("orderThumbs");
+
+    let orderIndex = 0;
+    let orderVariants = null;
+
+    function buildOrderThumbs(variants){
+      orderThumbs.innerHTML = "";
+      variants.forEach((v, i)=>{
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "order-thumb" + (i===orderIndex ? " active": "");
+        b.setAttribute("aria-label","Miniature " + (i+1));
+
+        const im = document.createElement("img");
+        im.src = v.url;
+        im.alt = "Miniature " + (i+1);
+
+        b.appendChild(im);
+        b.addEventListener("click", ()=> setOrderIndex(i, true));
+        orderThumbs.appendChild(b);
+      });
+    }
+
+    function syncOrderThumbs(){
+      Array.from(orderThumbs.querySelectorAll(".order-thumb")).forEach((t, idx)=>{
+        t.classList.toggle("active", idx === orderIndex);
+      });
+      const active = orderThumbs.querySelectorAll(".order-thumb")[orderIndex];
+      if(active) active.scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"});
+    }
+
+    function setOrderIndex(i){
+      if(!orderVariants) return;
+      orderIndex = (i + orderVariants.length) % orderVariants.length;
+      orderImg.src = orderVariants[orderIndex].url;
+      syncOrderThumbs();
+    }
+
+    function enableOrderCarousel(variants, startAt=0){
+      orderVariants = variants;
+      orderIndex = startAt;
+
+      orderPrev.style.display = "grid";
+      orderNext.style.display = "grid";
+      orderThumbs.style.display = "flex";
+
+      buildOrderThumbs(orderVariants);
+      setOrderIndex(orderIndex);
+
+      orderPrev.onclick = ()=> setOrderIndex(orderIndex - 1);
+      orderNext.onclick = ()=> setOrderIndex(orderIndex + 1);
+
+      let sx = null;
+      orderMedia.onpointerdown = (e)=>{ sx = e.clientX; };
+      orderMedia.onpointerup = (e)=>{
+        if(sx === null) return;
+        const dx = e.clientX - sx;
+        sx = null;
+        if(Math.abs(dx) < 35) return;
+        if(dx < 0) setOrderIndex(orderIndex + 1);
+        else setOrderIndex(orderIndex - 1);
+      };
+      orderMedia.onpointercancel = ()=>{ sx = null; };
+    }
+
+    function disableOrderCarousel(){
+      orderVariants = null;
+      orderPrev.style.display = "none";
+      orderNext.style.display = "none";
+      orderThumbs.style.display = "none";
+      orderThumbs.innerHTML = "";
+      orderMedia.onpointerdown = null;
+      orderMedia.onpointerup = null;
+      orderMedia.onpointercancel = null;
+    }
+
+    /* ORDER */
+    let current = { name:"", price:0, qty:1 };
+
+    function openOrder(name, price){
+      current = { name, price, qty:1 };
+
+      document.getElementById('orderName').textContent  = name;
+      document.getElementById('orderName2').textContent = name;
+      document.getElementById('orderPrice').textContent = fmt(price) + " MAD";
+      document.getElementById('qtyVal').textContent     = "1";
+      document.getElementById('total').textContent      = fmt(price) + " MAD";
+      document.getElementById('note').value = "";
+
+      // reset payment
+      const payRadios = document.querySelectorAll('input[name="pay"]');
+      payRadios.forEach(r => r.checked = (r.value === "Paiement à la livraison (à la réception)"));
+      updatePayHint();
+
+      // ✅ show images in order page + thumbnails scroll
+      if(name === "JABADOR MAROCAINE"){
+        enableOrderCarousel(TAKCHITA_VARIANTS, tk.getIndex());
+      } else if(name === "Jellaba Nacre de Fès"){
+        enableOrderCarousel(JELLABA1_VARIANTS, j1.getIndex());
+      } else {
+        disableOrderCarousel();
+        const url = PRODUCT_IMAGES[name];
+        if(url){
+          orderImg.src = url;
+          orderImg.style.display = "block";
+        } else {
+          orderImg.removeAttribute("src");
+          orderImg.style.display = "none";
+        }
+      }
+
+      document.body.classList.add('modal-open');
+      orderOverlay.classList.add('active');
+      orderOverlay.setAttribute('aria-hidden', 'false');
+
+      orderSheet.scrollTop = 0;
+      requestAnimationFrame(() => { orderSheet.scrollTop = 0; });
+      setTimeout(() => { orderSheet.scrollTop = 0; }, 50);
+    }
+
+    function closeOrder(){
+      orderOverlay.classList.remove('active');
+      orderOverlay.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+    }
+
+    closeOrderBtn.addEventListener('click', closeOrder);
+    closeX.addEventListener('click', closeOrder);
+    orderOverlay.addEventListener('click', (e)=>{ if(e.target === orderOverlay) closeOrder(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === "Escape" && orderOverlay.classList.contains('active')) closeOrder(); });
+
+    function qty(delta){
+      current.qty = Math.max(1, current.qty + delta);
+      document.getElementById('qtyVal').textContent = String(current.qty);
+      document.getElementById('total').textContent = fmt(current.qty * current.price) + " MAD";
+    }
+
+    function getPayMethod(){
+      const checked = document.querySelector('input[name="pay"]:checked');
+      return checked ? checked.value : "Paiement à la livraison (à la réception)";
+    }
+
+    function updatePayHint(){
+      const hint = document.getElementById('payHint');
+      const method = getPayMethod();
+      if(method.includes("carte")){
+        hint.innerHTML = `✔ Paiement par carte bancaire (en ligne).<small>Interface prête : une passerelle de paiement est nécessaire pour l’encaissement réel.</small>`;
+      } else {
+        hint.innerHTML = `✔ Vous payez au moment de la réception.<small>Le transporteur confirme la livraison avant l’encaissement.</small>`;
+      }
+    }
+
+    document.addEventListener('change', (e)=>{
+      if(e.target && e.target.name === "pay"){
+        updatePayHint();
+      }
+    });
+
+    function sendWA(){
+      const size  = document.getElementById('sizeSel').value;
+      const color = document.getElementById('colorSel').value;
+      const note  = document.getElementById('note').value.trim();
+      const total = current.qty * current.price;
+      const pay   = getPayMethod();
+
+      let msg = `*COMMANDE RIMAL*\\n\\n`;
+      msg += `*Pièce :* ${current.name}\\n`;
+      msg += `*Quantité :* ${current.qty}\\n`;
+      msg += `*Taille :* ${size}\\n`;
+      msg += `*Couleur :* ${color}\\n`;
+      msg += `*Paiement :* ${pay}\\n`;
+      if(note) msg += `*Note :* ${note}\\n`;
+      msg += `\\n*Total estimé :* ${fmt(total)} MAD`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function fmt(n){
+      try { return Number(n).toLocaleString('fr-FR'); }
+      catch(e){ return String(n); }
+    }
+
+    window.openOrder = openOrder;
+    window.qty = qty;
+    window.sendWA = sendWA;
+  </script>
+</body>
+</html>
